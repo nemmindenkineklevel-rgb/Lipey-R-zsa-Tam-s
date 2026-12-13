@@ -1,0 +1,70 @@
+SZERVEZETI ÜGYKEZELŐ 2.1.0 – KIADÁSI ELLENŐRZÉS
+Dátum: 2026. október 23.
+Alkalmazásazonosító: hu.civilosszefogas.ugykezelo
+versionName: 2.1.0; versionCode: 6
+
+ÖSSZESÍTÉS
+76 JVM/Robolectric/Compose teszt: 76 sikeres, 0 sikertelen, 0 hibás, 0 kihagyott.
+3 kiválasztott Android instrumentált teszt: 3 sikeres, 148,937 másodperc.
+Tiszta debug, instrumentált teszt-APK és aláírt release összeállítás: sikeres.
+Lint debug: 0 hiba, 2 figyelmeztetés. Lint vital release: sikeres.
+
+ÖSSZEÁLLÍTÁS
+JDK 17, Gradle 8.9, Android SDK 35; minimum Android API 26, cél API 35.
+A tiszta kiadási futás feladatai:
+:app:clean :app:testDebugUnitTest :app:assembleDebug
+:app:assembleDebugAndroidTest :app:assembleRelease :app:lintDebug
+Eredmény: BUILD SUCCESSFUL in 5m 27s; 133 végrehajtott feladat.
+
+TESZTCSOPORTOK
+BackupLimitTest: 1
+CategoryDeletionTest: 4
+CategoryDeletionUiTest: 3
+DomainTest: 15
+PdfOptionsTest: 2
+RepositoryTest: 8
+SyncTest: 23
+SyncUiTest: 3
+UiWorkflowTest: 4
+V2RepositoryTest: 10
+V2UiTest: 3
+
+A szinkronpróbák lefedik az első adatcserét és a régi adatok bázisát, a kétirányú és három másolatot érintő összefésülést, a párhuzamos szerkesztést, a törlés és szerkesztés ütközését, a döntés továbbadását, az ismétlés duplikációmentességét, a tag- és kategóriahivatkozásokat, a mellékleteket és az ütközések mentését/visszaállítását.
+Hibautak: hibás párosítótitok, elutasított kapcsolat, sérült hitelesített csomag, mellékletazonosító-ütközés, megszakadt visszaküldés és újrapróbálás, túl nagy összefésült jegyzék elutasítása a helyi adatok módosítása előtt.
+Életciklus: listener lezárása, új párosítótitok, azonnali indítás–leállítás húsz ismétléssel, visszalépés a helyi művelet lezárása után. A külön telefonhoz tartozó téma/saját tag/értesítési beállítások megőrzése is ellenőrzött.
+QR: programozott kódolás és dekódolás. A tényleges kamerás beolvasás nem része ennek a mérésnek.
+
+ANDROID INSTRUMENTÁLT PRÓBÁK
+Környezet: Android 9 / API 28 x86_64 szoftveres emulátor, valódi Android Keystore API, SQLite és TCP socketek, debug APK.
+1. largeKeystoreCipherAuthenticatesAcrossProviderChunkBoundaries:
+   16, 65520, 65536, 65537, 262144 és 1048576 bájtos titkosított adatok visszaolvasása és módosított tartalom elutasítása. A helyi AES-GCM formátum nem változott; a szolgáltatónak átadott adat 16 KiB-os részekre bontott.
+2. realAndroidKeystoreSqliteAndTcpExchangePreserveDataAndConflicts:
+   elkülönült nyilvántartások, titkosított TCP adatcsere, 512 KiB-os dokumentum, ütközésrendezés, harmadik másolat és törlési jelölések.
+3. categoryReassignmentAndBackupPersistWithRealAndroidStorage:
+   kategóriaátsorolás, törlés, mentés és visszaállítás Androidos tárolással.
+Ez három nyilvántartást vizsgál ugyanazon emulátorban; nem három fizikai készüléket vagy valódi Wi-Fi/hotspot rádiós kapcsolatot.
+
+TELEPÍTÉS ÉS KOMPATIBILITÁS
+A korábbi, aláírt 2.0.3 APK telepítése és indítása után a végleges 2.1.0 release APK frissítésként, eltávolítás nélkül települt; az új verzió elindult és a főképernyő megjelent.
+Az alkalmazásazonosító és az aláíró tanúsítvány változatlan. A kiadási csomag aláírása és ZIP-illesztése külön ellenőrzött.
+Tanúsítvány SHA-256:
+5fb64399c1cfb6035beee9025e6a8e2c700a18fc7c4e9f510197510e2c7a68d4
+APK SHA-256:
+0f989f97a95d6431052221f3d952172188448a4532b2cc43da04f006384e1d5a
+APK méret: 1 525 658 bájt.
+
+FELÜLET ÉS LINT
+A szinkronoldal világos és sötét változatáról készült képek vizuálisan ellenőrzöttek; a szöveg és az engedélyező vezérlő mindkét témán olvasható.
+A két nem blokkoló lintfigyelmeztetés: újabb ExifInterface-függőség elérhető; a QR-olvasó fullSensor orientációs beállítása egyes eszközformákon eltérő megjelenést okozhat. A függőségek nem lettek külön verziófrissítéssel megváltoztatva ebben a kiadásban.
+
+BIZONYÍTÉKOK
+docs/verification/2.1.0/:
+TEST-*.xml, native-tests.txt, release-upgrade.txt, release-screen.xml,
+build.txt, lint.txt, apk-signature.txt, apk-metadata.txt,
+sync-light.png, sync-dark.png.
+A forrás ZIP teljes CRC-ellenőrzésen megy át a csomagoláskor. Build-cache és helyi SDK-beállítás nem része a forráscsomagnak.
+
+MÉG SZÜKSÉGES HELYSZÍNI PRÓBA
+Két valódi telefonon: optikai QR-olvasás, közös Wi-Fi, a használni kívánt hotspot, gyártói hálózati/kameraengedélyek, háttérbe lépés és újracsatlakozás. Három vagy több telefonon a dokumentált kétkörös találkozós munkamenet kipróbálása.
+A teljes 500 MiB-os felső mérethatár nem teljesítménymérés eredménye; a korlát- és hibautak ellenőrzöttek, nem minden méret és telefonkombináció. A protokoll nem esett át független biztonsági auditon.
+Az első valódi adatcsere előtt mindegyik telefonon külön titkosított mentés szükséges. A szinkronizálás nem biztonsági mentés.
