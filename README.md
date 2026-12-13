@@ -2,9 +2,19 @@
 
 An offline-first Android case, task and records management application for small civic groups, associations and volunteer teams.
 
-**Source snapshot:** 2.1.0 (October 23, 2026). This is a publication candidate extracted from the original Android Studio project. The original signing key and signing credentials have been removed. Source code is included; no production records, backups or signed APKs are included. Licensing is pending the owner's decision.
+**Source snapshot:** 2.1.0 (October 23, 2026). This is the public source distribution of the original Android Studio project. The original signing key and signing credentials have been removed. Source code is included; no production records, backups or signed APKs are included. The project-owned source code is distributed under the MIT license.
 
-[Hungarian documentation](README.hu.md)
+[Hungarian documentation](README.hu.md) · [Releases](https://github.com/nemmindenkineklevel-rgb/Lipey-R-zsa-Tam-s/releases) · [Changelog](CHANGELOG.md)
+
+[![Android CI](https://github.com/nemmindenkineklevel-rgb/Lipey-R-zsa-Tam-s/actions/workflows/android.yml/badge.svg)](https://github.com/nemmindenkineklevel-rgb/Lipey-R-zsa-Tam-s/actions/workflows/android.yml)
+
+## Screenshots
+
+Original Android emulator captures from the October 23, 2026 v2.1.0 release, showing local synchronization in both themes. They contain no live case records.
+
+| Light theme | Dark theme |
+| --- | --- |
+| ![Local sync, light theme](docs/screenshots/sync-light.png) | ![Local sync, dark theme](docs/screenshots/sync-dark.png) |
 
 ## Features
 
@@ -29,6 +39,8 @@ Open this directory in Android Studio and synchronize Gradle. First dependency d
 ./gradlew connectedDebugAndroidTest
 ```
 
+GitHub Actions runs the build, JVM tests and lint on pushes and pull requests; it also builds the instrumentation test APK. Running instrumented tests on an emulator or device remains a separate verification step. A workflow result is evidence only for the corresponding commit.
+
 The debug APK is written to `app/build/outputs/apk/debug/`. `assembleRelease` builds an unsigned release; signing must be handled privately. A debug APK or an APK signed with a different key cannot update an existing release signed with the original key.
 
 ## Architecture
@@ -50,4 +62,4 @@ The application stores sensitive organizational information. Paired peers receiv
 
 ## License and contributions
 
-No open-source license is granted by this draft. The owner must confirm copyright and dependency licensing and select a license before public release. Do not claim adoption, contributor counts or security certification without supporting evidence.
+Project-owned code and documentation are available under the [MIT License](LICENSE). Third-party dependencies and the Gradle wrapper retain their respective licenses. See [Contributing](CONTRIBUTING.md) and [Security](SECURITY.md).

@@ -20,7 +20,7 @@ A 2.0.3-as kiadás új alkalmazásneve Szervezeti Ügykezelő. Az ikonfelirat, a
 
 ## Telepítés és frissítés
 
-A nyilvános forrásjelölt nem tartalmazza az eredeti alkalmazás aláírókulcsát. A debug APK vagy más kulccsal aláírt APK nem telepíthető az eredetileg aláírt alkalmazás frissítéseként. Meglévő adatok esetén először készíts biztonsági mentést.
+A nyilvános forráskiadás nem tartalmazza az eredeti alkalmazás aláírókulcsát. A debug APK vagy más kulccsal aláírt APK nem telepíthető az eredetileg aláírt alkalmazás frissítéseként. Meglévő adatok esetén először készíts biztonsági mentést.
 
 ## Találkozós szinkronizálás
 
@@ -34,7 +34,7 @@ Protokoll és korlátok: docs/Helyi_szinkron_technikai_leiras.md.
 
 ## Megnyitás és fordítás
 
-1. A organizational-case-manager mappát nyisd meg Android Studióban.
+1. A letöltött vagy klónozott tároló gyökérmappáját nyisd meg Android Studióban.
 2. JDK 17, Android SDK Platform 35, Build Tools 34.0.0 szükséges.
 3. Az első Gradle-szinkronizálás internetet igényel a függőségekhez; a kész app nem.
 4. `./gradlew assembleDebug testDebugUnitTest lintDebug` (Windows: gradlew.bat).
@@ -94,4 +94,17 @@ A nyilvános export kihagyja a belső leírást, belső előzményeket és tagho
 - https://github.com/journeyapps/zxing-android-embedded
 - https://github.com/zxing/zxing
 
-A szinkronizálás kiadási ellenőrzései: docs/Tesztelesi_eredmenyek_2.1.0.txt. A jelentés a 2026. október 23-i eredeti kiadásról szól, nem a mostani publikus forrásjelölt friss tesztjeiről.
+A szinkronizálás kiadási ellenőrzései: docs/Tesztelesi_eredmenyek_2.1.0.txt. A jelentés a 2026. október 23-i eredeti kiadásról szól, nem a mostani nyilvános forráskiadás friss tesztjeiről. A GitHub Actions eredményei az adott commit ellenőrzését dokumentálják.
+
+
+## Képernyőképek
+
+A 2026. október 23-i 2.1.0 kiadás eredeti emulátorfelvételei, élő ügyadatok nélkül.
+
+| Világos téma | Sötét téma |
+| --- | --- |
+| ![Helyi szinkronizálás, világos téma](docs/screenshots/sync-light.png) | ![Helyi szinkronizálás, sötét téma](docs/screenshots/sync-dark.png) |
+
+## Licenc és közreműködés
+
+A projekt saját forráskódja és dokumentációja [MIT licenc](LICENSE) alatt érhető el. A külső függőségek és a Gradle wrapper saját licencük alatt maradnak. [Közreműködés](CONTRIBUTING.md) · [Biztonság](SECURITY.md) · [Kiadások](https://github.com/nemmindenkineklevel-rgb/Lipey-R-zsa-Tam-s/releases).
