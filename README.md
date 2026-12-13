@@ -1,6 +1,6 @@
 # Organizational Case Manager
 
-An offline-first Android case, task and records management application for small civic groups, associations and volunteer teams.
+An MIT-licensed, offline-first Android case management application designed for civic organizations and volunteer teams. It provides encrypted local storage, QR-paired Wi-Fi synchronization, GPS capture, and PDF reporting without requiring cloud infrastructure. The project aims to make secure organizational tools accessible to small communities with limited budgets.
 
 **Source snapshot:** 2.1.0 (October 23, 2026). This is the public source distribution of the original Android Studio project. The original signing key and signing credentials have been removed. Source code is included; no production records, backups or signed APKs are included. The project-owned source code is distributed under the MIT license.
 
