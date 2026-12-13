@@ -1,0 +1,25 @@
+# Local configuration and signing
+local.properties
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p12
+*.pfx
+signing/
+keystore.properties
+# Build and IDE output
+.gradle/
+**/build/
+.idea/
+*.iml
+*.apk
+*.aab
+# User data and backups
+*.cof
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
