@@ -32,6 +32,8 @@ jobs:
         with:
           packages: 'platform-tools platforms;android-35 build-tools;34.0.0'
       - name: Build, test and lint
+        env:
+          ROBOLECTRIC_DEPENDENCY_REPO_URL: https://maven-central.storage-download.googleapis.com/maven2/
         run: |
           bash ./gradlew --no-daemon assembleDebug assembleDebugAndroidTest testDebugUnitTest lintDebug assembleRelease
       - name: Upload verification reports

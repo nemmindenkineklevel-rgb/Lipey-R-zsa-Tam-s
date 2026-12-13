@@ -32,7 +32,7 @@ android {
         unitTests.isIncludeAndroidResources = true
         unitTests.all { test ->
             test.testLogging { exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL }
-            test.systemProperty("robolectric.dependency.repo.url", "https://repo.maven.apache.org/maven2")
+            test.systemProperty("robolectric.dependency.repo.url", System.getenv("ROBOLECTRIC_DEPENDENCY_REPO_URL") ?: "https://repo.maven.apache.org/maven2")
             listOf("http.proxyHost", "http.proxyPort", "https.proxyHost", "https.proxyPort", "javax.net.ssl.trustStore").forEach { property ->
                 System.getProperty(property)?.let { test.systemProperty(property, it) }
             }
